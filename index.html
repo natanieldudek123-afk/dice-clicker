@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Dice Ascendant</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header id="header">
+  <div id="header-left">
+    <span class="game-title">DICE ASCENDANT</span>
+  </div>
+  <div id="header-currencies">
+    <div class="currency-pill star-pill" title="Stars — earned 1 per level">
+      <span class="cp-icon">⭐</span><span id="stars-amount">0</span><span class="cp-label">STARS</span>
+    </div>
+    <div class="currency-pill rc-pill" title="Rebirth Coins">
+      <span class="cp-icon">✦</span><span id="rc-amount">0</span><span class="cp-label">REBIRTH</span>
+    </div>
+    <div class="currency-pill ac-pill" title="Ascension Coins">
+      <span class="cp-icon">💠</span><span id="ac-amount">0</span><span class="cp-label">ASCENSION</span>
+    </div>
+  </div>
+  <div id="header-right">
+    <span id="header-username-badge" class="header-username"></span>
+    <button id="leaderboard-btn" class="header-icon-btn" title="Leaderboard">🏆</button>
+    <button id="profile-btn"     class="header-icon-btn" title="Profile">👤</button>
+    <button id="patchnotes-btn"  class="header-icon-btn" title="Patch Notes">📋</button>
+  </div>
+</header>
+
+<!-- ═══ SHOP TAB BAR ═══ -->
+<div id="shop-tab-bar">
+  <button class="shop-tab active" data-shop="forge">⬡ FORGE</button>
+  <button class="shop-tab" data-shop="star">⭐ STARS</button>
+  <button class="shop-tab" data-shop="rebirth-shop">✦ REBIRTH</button>
+  <button class="shop-tab" data-shop="ascension-shop">💠 ASCENSION</button>
+  <button class="shop-tab" data-shop="mastery">🔮 MASTERY</button>
+  <button class="shop-tab" data-shop="cards">🃏 CARDS</button>
+</div>
+
+<!-- ═══ MAIN LAYOUT ═══ -->
+<main id="main-layout">
+
+  <!-- ── LEFT PANEL ── -->
+  <aside id="left-panel">
+
+    <!-- FORGE -->
+    <div id="shop-forge" class="shop-panel active-shop"><div class="shop-inner">
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">🪙</span><div class="upgrade-info"><div class="upgrade-name">Coin Gain</div><div class="upgrade-desc">+1 flat coin per roll</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="coingain-level">0</span><span class="upgrade-cap">/250</span></div>
+          <div class="btn-group"><button class="buy-btn" id="buy-coingain-btn"><span class="btn-cost" id="coingain-cost">10</span><span class="btn-currency">¢</span></button><button class="buy-max-btn" id="buymax-coingain-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Flat: +<span id="coingain-display">0</span>/roll</div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">✖</span><div class="upgrade-info"><div class="upgrade-name">Coin Multiplier</div><div class="upgrade-desc">+0.5× coins per roll</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="coinmult-level">0</span><span class="upgrade-cap">/90</span></div>
+          <div class="btn-group"><button class="buy-btn" id="buy-coinmult-btn"><span class="btn-cost" id="coinmult-cost">50</span><span class="btn-currency">¢</span></button><button class="buy-max-btn" id="buymax-coinmult-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Mult: <span id="coinmult-display">1.00</span>×</div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">🎲</span><div class="upgrade-info"><div class="upgrade-name">Max Roll</div><div class="upgrade-desc">+1 max die face (250→2.5K→25K→250K)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="maxroll-level">0</span><span class="upgrade-cap">/4</span></div>
+          <div class="btn-group"><button class="buy-btn" id="buy-maxroll-btn"><span class="btn-cost" id="maxroll-cost">250</span><span class="btn-currency">¢</span></button><button class="buy-max-btn" id="buymax-maxroll-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Max face: <span id="maxroll-display">6</span></div>
+      </div>
+    </div></div>
+
+    <!-- STAR SHOP -->
+    <div id="shop-star" class="shop-panel"><div class="shop-inner">
+      <div class="shop-currency-info star-info"><span>⭐</span> Stars — 1 per level up</div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">✖</span><div class="upgrade-info"><div class="upgrade-name">Coin Multiplier</div><div class="upgrade-desc">×1.1 per level</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="s-coinmult-level">0</span><span class="upgrade-cap">/40</span></div>
+          <div class="btn-group"><button class="buy-btn star-buy-btn" id="buy-s-coinmult-btn"><span class="btn-cost">1</span><span class="btn-currency">⭐</span></button><button class="buy-max-btn" id="buymax-s-coinmult-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Bonus: ×<span id="s-coinmult-display">1.00</span></div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">⬆</span><div class="upgrade-info"><div class="upgrade-name">Max Roll</div><div class="upgrade-desc">+1 max die (1⭐ each)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="s-maxroll-level">0</span><span class="upgrade-cap">/10</span></div>
+          <div class="btn-group"><button class="buy-btn star-buy-btn" id="buy-s-maxroll-btn"><span class="btn-cost">1</span><span class="btn-currency">⭐</span></button><button class="buy-max-btn" id="buymax-s-maxroll-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Adds to max face</div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">⬇</span><div class="upgrade-info"><div class="upgrade-name">Min Roll</div><div class="upgrade-desc">+1 min die (3⭐ each)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="s-minroll-level">0</span><span class="upgrade-cap">/5</span></div>
+          <div class="btn-group"><button class="buy-btn star-buy-btn" id="buy-s-minroll-btn"><span class="btn-cost">3</span><span class="btn-currency">⭐</span></button><button class="buy-max-btn" id="buymax-s-minroll-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Min face: <span id="s-minroll-display">1</span></div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">🎲</span><div class="upgrade-info"><div class="upgrade-name">Extra Dice</div><div class="upgrade-desc">+1 die (5⭐ / 10⭐ / 15⭐)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="s-extradice-level">0</span><span class="upgrade-cap">/3</span></div>
+          <div class="btn-group"><button class="buy-btn star-buy-btn" id="buy-s-extradice-btn"><span class="btn-cost" id="s-extradice-cost">5</span><span class="btn-currency">⭐</span></button><button class="buy-max-btn" id="buymax-s-extradice-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Extra: <span id="s-extradice-display">0</span></div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">⚡</span><div class="upgrade-info"><div class="upgrade-name">Mega Chance</div><div class="upgrade-desc">+0.05% mega/roll (1×1.2ⁿ⭐)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="s-megachance-level">0</span><span class="upgrade-cap">/30</span></div>
+          <div class="btn-group"><button class="buy-btn star-buy-btn" id="buy-s-megachance-btn"><span class="btn-cost" id="s-megachance-cost">1</span><span class="btn-currency">⭐</span></button><button class="buy-max-btn" id="buymax-s-megachance-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Mega: <span id="s-megachance-display">0.00</span>%</div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">🍀</span><div class="upgrade-info"><div class="upgrade-name">Variant Luck</div><div class="upgrade-desc">×1.2 to rare weights (3⭐)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="s-luck-level">0</span><span class="upgrade-cap">/10</span></div>
+          <div class="btn-group"><button class="buy-btn star-buy-btn" id="buy-s-luck-btn"><span class="btn-cost">3</span><span class="btn-currency">⭐</span></button><button class="buy-max-btn" id="buymax-s-luck-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Luck: ×<span id="s-luck-display">1.00</span></div>
+      </div>
+    </div></div>
+
+    <!-- REBIRTH SHOP (old ascension upgrades, paid with RC) -->
+    <div id="shop-rebirth-shop" class="shop-panel"><div class="shop-inner">
+      <div class="shop-currency-info rc-info"><span>✦</span> Rebirth Coins — permanent, resets on Ascension</div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">✖</span><div class="upgrade-info"><div class="upgrade-name">Coin Multiplier</div><div class="upgrade-desc">×1.1/lvl</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="a-coinmult-level">0</span><span class="upgrade-cap">/150</span></div>
+          <div class="btn-group"><button class="buy-btn rc-buy-btn" id="buy-a-coinmult-btn"><span class="btn-cost" id="a-coinmult-cost">1</span><span class="btn-currency">✦</span></button><button class="buy-max-btn" id="buymax-a-coinmult-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Bonus: ×<span id="a-coinmult-display">1.00</span></div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">📈</span><div class="upgrade-info"><div class="upgrade-name">XP Multiplier</div><div class="upgrade-desc">+0.1× XP (1→1.3→1.69…✦)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="a-xpmult-level">0</span><span class="upgrade-cap">/15</span></div>
+          <div class="btn-group"><button class="buy-btn rc-buy-btn" id="buy-a-xpmult-btn"><span class="btn-cost" id="a-xpmult-cost">1</span><span class="btn-currency">✦</span></button><button class="buy-max-btn" id="buymax-a-xpmult-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">XP mult: ×<span id="a-xpmult-display">1.00</span></div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">⬆</span><div class="upgrade-info"><div class="upgrade-name">Max Roll</div><div class="upgrade-desc">+1 max die (2→4.09…✦)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="a-maxroll-level">0</span><span class="upgrade-cap">/15</span></div>
+          <div class="btn-group"><button class="buy-btn rc-buy-btn" id="buy-a-maxroll-btn"><span class="btn-cost" id="a-maxroll-cost">2</span><span class="btn-currency">✦</span></button><button class="buy-max-btn" id="buymax-a-maxroll-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Adds to max face</div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">⬇</span><div class="upgrade-info"><div class="upgrade-name">Min Roll</div><div class="upgrade-desc">+1 min die (10→250…✦)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="a-minroll-level">0</span><span class="upgrade-cap">/5</span></div>
+          <div class="btn-group"><button class="buy-btn rc-buy-btn" id="buy-a-minroll-btn"><span class="btn-cost" id="a-minroll-cost">10</span><span class="btn-currency">✦</span></button><button class="buy-max-btn" id="buymax-a-minroll-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Adds to min face</div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">🎲</span><div class="upgrade-info"><div class="upgrade-name">Extra Dice</div><div class="upgrade-desc">+1 die (250 / 250K✦)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="a-extradice-level">0</span><span class="upgrade-cap">/2</span></div>
+          <div class="btn-group"><button class="buy-btn rc-buy-btn" id="buy-a-extradice-btn"><span class="btn-cost" id="a-extradice-cost">250</span><span class="btn-currency">✦</span></button><button class="buy-max-btn" id="buymax-a-extradice-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Extra: <span id="a-extradice-display">0</span></div>
+      </div>
+    </div></div>
+
+    <!-- ASCENSION SHOP (paid with AC, never resets) -->
+    <div id="shop-ascension-shop" class="shop-panel"><div class="shop-inner">
+      <div class="shop-currency-info ac-info"><span>💠</span> Ascension Coins — never reset</div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">✖</span><div class="upgrade-info"><div class="upgrade-name">Coin Multiplier</div><div class="upgrade-desc">+1 → +1.25 per level (+25% cost each)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="ac-coinmult-level">0</span><span class="upgrade-cap">/100</span></div>
+          <div class="btn-group"><button class="buy-btn ac-buy-btn" id="buy-ac-coinmult-btn"><span class="btn-cost" id="ac-coinmult-cost">1</span><span class="btn-currency">💠</span></button><button class="buy-max-btn" id="buymax-ac-coinmult-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Bonus: ×<span id="ac-coinmult-display">1.00</span></div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">✦</span><div class="upgrade-info"><div class="upgrade-name">PP Multiplier</div><div class="upgrade-desc">×rebirth coins gained (+25% cost each)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="ac-ppmult-level">0</span><span class="upgrade-cap">/50</span></div>
+          <div class="btn-group"><button class="buy-btn ac-buy-btn" id="buy-ac-ppmult-btn"><span class="btn-cost" id="ac-ppmult-cost">2</span><span class="btn-currency">💠</span></button><button class="buy-max-btn" id="buymax-ac-ppmult-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">PP mult: ×<span id="ac-ppmult-display">1.0</span></div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">📈</span><div class="upgrade-info"><div class="upgrade-name">XP Multiplier</div><div class="upgrade-desc">+0.25×/lvl (+30% cost each)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="ac-xpmult-level">0</span><span class="upgrade-cap">/250</span></div>
+          <div class="btn-group"><button class="buy-btn ac-buy-btn" id="buy-ac-xpmult-btn"><span class="btn-cost" id="ac-xpmult-cost">3</span><span class="btn-currency">💠</span></button><button class="buy-max-btn" id="buymax-ac-xpmult-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">XP mult: ×<span id="ac-xpmult-display">1.00</span></div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">⬆</span><div class="upgrade-info"><div class="upgrade-name">Max Roll</div><div class="upgrade-desc">+1 max die (+50% cost each, start 5)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="ac-maxroll-level">0</span><span class="upgrade-cap">/25</span></div>
+          <div class="btn-group"><button class="buy-btn ac-buy-btn" id="buy-ac-maxroll-btn"><span class="btn-cost" id="ac-maxroll-cost">5</span><span class="btn-currency">💠</span></button><button class="buy-max-btn" id="buymax-ac-maxroll-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Adds to max face</div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">⬇</span><div class="upgrade-info"><div class="upgrade-name">Min Roll</div><div class="upgrade-desc">+1 min die (+50% cost each, start 5)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="ac-minroll-level">0</span><span class="upgrade-cap">/10</span></div>
+          <div class="btn-group"><button class="buy-btn ac-buy-btn" id="buy-ac-minroll-btn"><span class="btn-cost" id="ac-minroll-cost">5</span><span class="btn-currency">💠</span></button><button class="buy-max-btn" id="buymax-ac-minroll-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Adds to min face</div>
+      </div>
+      <div class="upgrade-card">
+        <div class="upgrade-header"><span class="upgrade-icon">🎲</span><div class="upgrade-info"><div class="upgrade-name">Extra Dice</div><div class="upgrade-desc">+1 die (500 / 25K / 1M💠)</div></div></div>
+        <div class="upgrade-footer">
+          <div class="upgrade-level-wrap"><span class="upgrade-label">LVL</span><span class="upgrade-level" id="ac-extradice-level">0</span><span class="upgrade-cap">/3</span></div>
+          <div class="btn-group"><button class="buy-btn ac-buy-btn" id="buy-ac-extradice-btn"><span class="btn-cost" id="ac-extradice-cost">500</span><span class="btn-currency">💠</span></button><button class="buy-max-btn" id="buymax-ac-extradice-btn">MAX</button></div>
+        </div>
+        <div class="upgrade-stat">Extra: <span id="ac-extradice-display">0</span></div>
+      </div>
+    </div></div>
+
+    <!-- MASTERY -->
+    <div id="shop-mastery" class="shop-panel"><div class="shop-inner mastery-shop-inner">
+      <div class="mastery-intro"><span class="mastery-intro-icon">🔮</span><span class="mastery-intro-text">MASTERY — permanent account progression</span></div>
+      <div id="mastery-achievements-list"></div>
+    </div></div>
+
+    <!-- CARDS -->
+    <div id="shop-cards" class="shop-panel"><div class="shop-inner">
+      <div class="shop-currency-info rc-info"><span>🃏</span> Cards — 10,000✦ each, random rarity</div>
+      <div id="cards-buy-area">
+        <button id="buy-card-btn" class="card-buy-big-btn">🃏 DRAW CARD — 10,000 ✦</button>
+        <button id="buy-card-x10-btn" class="card-buy-big-btn secondary-card-btn">🃏×10 — 100,000 ✦</button>
+      </div>
+      <div class="cards-section-label">ACTIVE CARDS <span id="cards-count-label">(0)</span></div>
+      <div id="cards-active-list"></div>
+    </div></div>
+
+  </aside>
+
+  <!-- ── CENTER ── -->
+  <section id="play-area">
+    <div id="stats-bar">
+      <div class="stat-box"><div class="stat-label">COINS</div><div class="stat-value" id="coins-display">0</div></div>
+      <div class="stat-box"><div class="stat-label">LEVEL ⭐</div><div class="stat-value" id="level-display">1</div></div>
+      <div class="stat-box xp-box">
+        <div class="stat-label">XP TO NEXT LEVEL</div>
+        <div id="xp-bar-wrap"><div id="xp-bar-fill"></div><div id="xp-bar-text">0 / 100</div></div>
+      </div>
+    </div>
+
+    <div id="roll-arena">
+      <div id="dice-display">
+        <div id="dice-faces-row"></div>
+        <div id="dice-rarity-label">ROLL TO BEGIN</div>
+        <div id="mega-roll-flash" class="hidden">⚡ MEGA ROLL ×100!</div>
+      </div>
+      <button id="roll-btn"><span class="roll-btn-label">ROLL</span><span class="roll-btn-sub">THE DICE</span></button>
+      <div id="coin-pop-container"></div>
+    </div>
+
+    <div id="bottom-action-bar">
+      <button id="history-toggle-btn" class="action-bar-btn">📜 HISTORY</button>
+      <button id="mastery-tab-btn"    class="action-bar-btn">🔮 MASTERY</button>
+      <button id="rebirth-trigger-btn" class="action-bar-btn rebirth-action">♾ REBIRTH</button>
+      <button id="ascension-trigger-btn" class="action-bar-btn ascension-action">💠 ASCENSION</button>
+    </div>
+
+    <div id="roll-history-drawer" class="drawer-closed">
+      <div id="roll-history-header">
+        <span>ROLL HISTORY <span id="roll-history-count" class="history-count"></span></span>
+        <button id="history-close-btn">✕</button>
+      </div>
+      <div id="recent-rolls-list"><div class="roll-entry placeholder">– No rolls yet –</div></div>
+    </div>
+  </section>
+
+  <!-- ── RIGHT PANEL: Codex ── -->
+  <aside id="right-panel">
+    <section class="panel-section">
+      <h2 class="section-title">⬟ DICE CODEX</h2>
+      <div id="codex-progress-wrap"><span id="codex-fraction">0 / 40</span><span class="codex-sub">discovered</span></div>
+      <div id="rarity-table"></div>
+    </section>
+  </aside>
+
+</main>
+
+<!-- ═══ FOOTER STRIP ═══ -->
+<footer id="footer-strip">
+  <div id="auto-roller-section">
+    <span class="ar-title">⚙ AUTO</span>
+    <span id="auto-roller-status" class="ar-status">Not unlocked</span>
+    <button id="buy-auto-btn" class="auto-unlock-btn">UNLOCK 500¢</button>
+    <button id="toggle-auto-btn" class="auto-toggle-btn" style="display:none;">⏸ PAUSE</button>
+  </div>
+  <div id="overroll-section">
+    <button id="overroll1-btn" class="overroll-btn tier1" title="Costs 10M coins. Resets ALL upgrades.">🔄 OVERROLL I</button>
+    <button id="overroll2-btn" class="overroll-btn tier2" title="Costs 10M Rebirth Coins. Resets ALL upgrades.">🔄 OVERROLL II</button>
+    <button id="overroll3-btn" class="overroll-btn tier3" title="Costs 10M Ascension Coins. Resets ALL upgrades.">🔄 OVERROLL III</button>
+  </div>
+</footer>
+
+<!-- ═══ MODALS & OVERLAYS ═══ -->
+
+<div id="levelup-overlay" class="hidden"><div id="levelup-text">LEVEL UP!</div><div id="levelup-sub"></div></div>
+<div id="discovery-overlay" class="hidden"><div id="discovery-inner"><div id="discovery-label">✦ NEW DISCOVERY</div><div id="discovery-name"></div><div id="discovery-mult"></div></div></div>
+<div id="achievement-toast" class="hidden"><div id="achievement-toast-inner"><div id="ach-toast-icon"></div><div id="ach-toast-name"></div><div id="ach-toast-level"></div><div id="ach-toast-bonus"></div></div></div>
+<div id="card-draw-toast" class="hidden"><div id="card-draw-inner"><div id="card-draw-label">🃏 CARD DRAWN</div><div id="card-draw-name"></div><div id="card-draw-bonus"></div></div></div>
+
+<!-- Rebirth Modal -->
+<div id="rebirth-modal" class="hidden">
+  <div class="prestige-modal-box">
+    <h2>♾ REBIRTH</h2>
+    <div class="prestige-info-grid">
+      <div class="pi-row"><span>Cost</span><span class="pi-val cost-val">1,000 ¢</span></div>
+      <div class="pi-row"><span>Gain</span><span class="pi-val gain-val" id="rebirth-modal-gain">0 ✦</span></div>
+      <div class="pi-row"><span>Resets</span><span class="pi-val reset-val">Coins · XP · Level · Forge · Stars · Rebirth Shop · Cards</span></div>
+      <div class="pi-row"><span>Keeps</span><span class="pi-val keep-val">Codex · Auto · Mastery · Ascension Shop · AC</span></div>
+    </div>
+    <div class="prestige-modal-btns">
+      <button id="confirm-rebirth-btn" class="confirm-prestige-btn rc-confirm">♾ ASCEND</button>
+      <button id="cancel-rebirth-btn" class="cancel-prestige-btn">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ascension Modal -->
+<div id="ascension-modal" class="hidden">
+  <div class="prestige-modal-box ascension-box">
+    <h2>💠 ASCENSION</h2>
+    <p class="prestige-warning">⚠ This resets EVERYTHING including Rebirth upgrades and RC. Converts 1M RC → 100 AC.</p>
+    <div class="prestige-info-grid">
+      <div class="pi-row"><span>Requirement</span><span class="pi-val cost-val">1,000,000 ✦</span></div>
+      <div class="pi-row"><span>Gain</span><span class="pi-val ac-val" id="ascension-modal-gain">0 💠</span></div>
+      <div class="pi-row"><span>Resets</span><span class="pi-val reset-val">EVERYTHING except Ascension Shop & Mastery</span></div>
+      <div class="pi-row"><span>Keeps</span><span class="pi-val keep-val">Ascension Shop · Mastery · Codex · Overroll</span></div>
+    </div>
+    <div class="prestige-modal-btns">
+      <button id="confirm-ascension-btn" class="confirm-prestige-btn ac-confirm">💠 ASCEND FURTHER</button>
+      <button id="cancel-ascension-btn" class="cancel-prestige-btn">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+<!-- Overroll Confirm Modal -->
+<div id="overroll-modal" class="hidden">
+  <div class="prestige-modal-box">
+    <h2 id="overroll-modal-title">🔄 OVERROLL</h2>
+    <p id="overroll-modal-desc"></p>
+    <div class="prestige-modal-btns">
+      <button id="confirm-overroll-btn" class="confirm-prestige-btn" style="background:linear-gradient(135deg,rgba(255,100,0,0.3),rgba(200,50,0,0.2));border-color:rgba(255,100,0,0.6);color:#ff6600;">🔄 CONFIRM</button>
+      <button id="cancel-overroll-btn" class="cancel-prestige-btn">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+<!-- Leaderboard Modal -->
+<div id="leaderboard-modal" class="hidden">
+  <div id="leaderboard-modal-box">
+    <div id="leaderboard-header">
+      <h2>🏆 LEADERBOARD</h2>
+      <button id="leaderboard-close-btn">✕</button>
+    </div>
+    <div id="lb-nickname-row">
+      <span id="lb-your-name-label">Your name:</span>
+      <input id="lb-nickname-input" type="text" maxlength="20" placeholder="Enter nickname…"/>
+      <button id="lb-nickname-save-btn">SAVE</button>
+    </div>
+    <div class="lb-tab-bar">
+      <button class="lb-tab active" data-lbtab="alltime">All-Time Coins</button>
+      <button class="lb-tab" data-lbtab="current">Current Coins</button>
+    </div>
+    <div id="leaderboard-list"></div>
+    <div id="lb-last-update"></div>
+  </div>
+</div>
+
+<!-- ═══ LOGIN / REGISTER MODAL (shown when not logged in) ═══ -->
+<div id="auth-modal">
+  <div id="auth-modal-box">
+    <div class="game-title auth-title">DICE ASCENDANT</div>
+    <div id="auth-tabs">
+      <button class="auth-tab active" data-authtab="login">LOGIN</button>
+      <button class="auth-tab" data-authtab="register">REGISTER</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="auth-login-form" class="auth-form">
+      <div class="auth-field">
+        <label class="auth-label">Username</label>
+        <input id="login-username" type="text" autocomplete="username" placeholder="your_username" maxlength="30"/>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••"/>
+      </div>
+      <div id="login-error" class="auth-error hidden"></div>
+      <button id="login-btn" class="auth-submit-btn">LOG IN</button>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="auth-register-form" class="auth-form hidden">
+      <div class="auth-field">
+        <label class="auth-label">Username <span class="auth-hint">(letters/numbers/underscore, 3–30 chars)</span></label>
+        <input id="reg-username" type="text" autocomplete="username" placeholder="your_username" maxlength="30"/>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Nickname <span class="auth-hint">(shown on leaderboard)</span></label>
+        <input id="reg-nickname" type="text" placeholder="Display name" maxlength="30"/>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Password <span class="auth-hint">(min 4 chars)</span></label>
+        <input id="reg-password" type="password" autocomplete="new-password" placeholder="••••••••"/>
+      </div>
+      <div id="register-error" class="auth-error hidden"></div>
+      <button id="register-btn" class="auth-submit-btn">CREATE ACCOUNT</button>
+    </div>
+
+    <div id="auth-import-row">
+      <span class="auth-import-label">Have a save file?</span>
+      <button id="auth-import-trigger-btn" class="auth-import-btn">📂 Import after login</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div id="profile-modal" class="hidden">
+  <div id="profile-modal-box">
+    <div id="profile-header">
+      <h2>👤 PROFILE</h2>
+      <button id="profile-close-btn">✕</button>
+    </div>
+    <div id="profile-nickname-row">
+      <span class="ps-label">Nickname:</span>
+      <input id="profile-nickname-input" type="text" maxlength="30" placeholder="Display name…"/>
+      <button id="profile-nickname-save-btn">SAVE</button>
+    </div>
+    <div class="profile-section-title">LIFETIME STATS</div>
+    <div class="profile-grid">
+      <div class="profile-stat"><span class="ps-label">Time Played</span><span class="ps-val" id="p-time">0s</span></div>
+      <div class="profile-stat"><span class="ps-label">Dice Rolled</span><span class="ps-val" id="p-rolled">0</span></div>
+      <div class="profile-stat"><span class="ps-label">Highest Level</span><span class="ps-val" id="p-maxlevel">1</span></div>
+      <div class="profile-stat"><span class="ps-label">Total Ascensions</span><span class="ps-val" id="p-rebirths">0</span></div>
+      <div class="profile-stat"><span class="ps-label">All-Time Coins</span><span class="ps-val" id="p-alltime">0</span></div>
+      <div class="profile-stat"><span class="ps-label">Total Mega Rolls</span><span class="ps-val" id="p-megas">0</span></div>
+    </div>
+    <div class="profile-section-title">CURRENT STATS</div>
+    <div class="profile-grid">
+      <div class="profile-stat"><span class="ps-label">Dice Count</span><span class="ps-val" id="p-dicecount">1</span></div>
+      <div class="profile-stat"><span class="ps-label">Rarest Rolled</span><span class="ps-val" id="p-rarest">–</span></div>
+      <div class="profile-stat"><span class="ps-label">Min Roll</span><span class="ps-val" id="p-minroll">1</span></div>
+      <div class="profile-stat"><span class="ps-label">Max Roll</span><span class="ps-val" id="p-maxroll">6</span></div>
+      <div class="profile-stat"><span class="ps-label">Variant Luck</span><span class="ps-val" id="p-luck">×1.00</span></div>
+      <div class="profile-stat"><span class="ps-label">Mega Chance</span><span class="ps-val" id="p-mega">0.00%</span></div>
+    </div>
+    <div class="profile-section-title">OVERROLL</div>
+    <div class="profile-grid">
+      <div class="profile-stat"><span class="ps-label">Overroll Level</span><span class="ps-val" id="p-overroll">None</span></div>
+      <div class="profile-stat"><span class="ps-label">Coin Bonus</span><span class="ps-val" id="p-or-coin">×1</span></div>
+      <div class="profile-stat"><span class="ps-label">XP Bonus</span><span class="ps-val" id="p-or-xp">×1</span></div>
+      <div class="profile-stat"><span class="ps-label">RC Bonus</span><span class="ps-val" id="p-or-rc">×1</span></div>
+    </div>
+    <div class="profile-section-title">DATA</div>
+    <div class="profile-data-row">
+      <button id="export-btn" class="profile-data-btn export-btn">📤 Export Save</button>
+      <label class="profile-data-btn import-label-btn">
+        📂 Import Save
+        <input id="import-file-input" type="file" accept=".json" style="display:none"/>
+      </label>
+    </div>
+    <div class="profile-danger-zone">
+      <button id="hard-reset-btn" class="hard-reset-small-btn">⚠ Hard Reset — erase all progress</button>
+    </div>
+  </div>
+</div>
+
+<!-- Patch Notes Modal -->
+<div id="patchnotes-modal" class="hidden">
+  <div id="patchnotes-box">
+    <div id="patchnotes-header"><h2>📋 PATCH NOTES</h2><button id="patchnotes-close-btn">✕</button></div>
+    <div id="patchnotes-content"></div>
+  </div>
+</div>
+
+<!-- Reset Modal -->
+<div id="reset-modal" class="hidden">
+  <div id="reset-modal-box">
+    <h2>HARD RESET</h2>
+    <p>Permanently erases ALL progress on this account. Are you sure?</p>
+    <div class="modal-btns">
+      <button id="confirm-reset-btn">YES, WIPE IT</button>
+      <button id="cancel-reset-btn">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+<div id="sync-status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
